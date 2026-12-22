@@ -9,8 +9,9 @@ Each request is a fresh session: what isn't written down here, in `GAME.md` or i
 3. Run `pnpm typecheck`, `pnpm test` and `pnpm smoke`. Add or update a test when the rules of the game change.
    In tests, wait until the state shows the change, not for one patch or tick: a flaky test blocks the deploy.
 4. Look at `.smoke/screenshot.png`: does it look right, and does it fit the art direction?
-5. Update `GAME.md` if the design changed, and add one line to `LOG.md`.
-6. Commit everything as one commit and push to `main`. The push deploys the server and the client.
+5. Update `GAME.md` if the design changed. Don't edit `LOG.md`: give its new line to `finish_task`, which adds it.
+6. Commit everything as one commit and push to the branch you're on, never to `main`. Other requests may be built at
+   the same time, so keep to what yours needs. Your branch goes on `main` when it's its turn, and that deploys the game.
 
 ## Rules
 - The server decides. Clients send inputs, never results.
