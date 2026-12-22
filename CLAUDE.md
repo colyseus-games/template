@@ -24,13 +24,16 @@ Each request is a fresh session: what isn't written down here, in `GAME.md` or i
 - Save what has to last (scores, coins, unlocks) with `src/storage.ts`, a SQLite file that survives deploys.
   Nothing else on disk is writable. Save when it changes, not on shutdown.
   - Real players' data is in there: new code has to read what older versions saved. Never drop or reset it.
-  - There are no accounts. Have the client keep a random id in `localStorage` and send it when joining. It works
-    like a password, so never put it in the room state or show it to other players.
+  - Save under `playerOf(options.key)` from `src/accounts.ts`: it's the same player on every visit, guest or signed in.
+    That key works like a password, and the id is private too, so never put either in the room state.
 - Don't commit secrets, and don't make the server call other services or run what players send it.
-- Discord is allowed for the game itself, only to sign players in: `discordTicket()` in `src/client/discord.ts` gets a
-  ticket and `readDiscordTicket()` in `src/discord.ts` checks it on the server. Leave those two files as they are, and
-  add nothing about Discord servers or the community. It can't work in development, so test with a made-up ticket as in
-  `test/discord.test.ts`. Save the `id` with the player's account, and keep signing in optional.
+- **Signing in with Discord is built in: every game keeps it.** `src/client/account.ts` signs people in by themselves
+  inside Discord, and from a button elsewhere. When you replace the starter game, wait for `account.ready` before joining,
+  pass `account.key` in the join options, show `discordName()` where the game shows names, and give the button a place
+  that fits the design. Guests can always play, and keep what they have when they sign in.
+  - It can't work in development. Test with made-up tickets, as in `test/accounts.test.ts`.
+  - Discord is only for signing players in. Leave `src/discord.ts` and `src/client/discord.ts` as they are, and add
+    nothing else from Discord, or about its servers or the community.
 - Files in `.github/workflows` can't be changed from here; a push that touches them is rejected.
 
 ## Rendering

@@ -3,12 +3,23 @@ import { Predict } from "@colyseus/sdk/predict";
 import type { default as server } from "../app.config.js";
 import type { MoveInput } from "../rooms/schema/MyRoomState.js";
 import { stepEntity } from "../shared/movement.js";
+import { createAccount } from "./account.js";
 import { endpoint, markConnected } from "./endpoint.js";
 import { createScene } from "./scene.js";
 
 const statusEl = document.getElementById("status")!;
 
 const client = new ColyseusSDK<typeof server>(endpoint);
+
+const account = createAccount(client);
+const accountButton = document.getElementById("account") as HTMLButtonElement;
+accountButton.addEventListener("click", () => {
+  accountButton.blur(); // or the keys that move the player press it again
+  (account.name === null ? account.signIn() : account.signOut()).catch((e) => { statusEl.textContent = e.message; });
+});
+// the simplest way to join again as someone else; a game with more to lose should leave and rejoin its room
+let joined = false;
+account.onChange = () => { if (joined) { location.reload(); } };
 
 const held = new Set<string>();
 addEventListener("keydown", (e) => held.add(e.key.toLowerCase()));
@@ -24,7 +35,11 @@ function axis(negative: string[], positive: string[]): -1 | 0 | 1 {
 
 async function main() {
   const scene = await createScene();
-  const room = await client.joinOrCreate("my_room");
+  await account.ready;
+  accountButton.hidden = !account.canSignIn;
+  accountButton.textContent = account.name === null ? "Sign in with Discord" : "Sign out";
+  joined = true;
+  const room = await client.joinOrCreate("my_room", { key: account.key });
   const predict = Predict.get(room);
 
   // Other players' inputs aren't ours to predict: interpolate them toward the
@@ -46,7 +61,7 @@ async function main() {
     step: (ctx, predicted, command) => stepEntity(predicted, command, ctx.dt),
   });
 
-  statusEl.textContent = `Connected as ${room.sessionId}`;
+  statusEl.textContent = `Playing as ${self.name}`;
   markConnected();
 
   const callbacks = Callbacks.get(room);
