@@ -5,6 +5,8 @@ import { TICK_RATE, ARENA_WIDTH, ARENA_HEIGHT } from "../shared/constants.js";
 
 export class MyRoom extends Room<{ state: MyRoomState, input: MoveInput }> {
   maxClients = 8;
+  /** Seconds to connect after getting a seat. A slow computer needs 10 or more. */
+  seatReservationTimeout = 30;
   state = new MyRoomState();
 
   /**

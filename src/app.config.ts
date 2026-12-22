@@ -12,7 +12,14 @@ import {
  */
 import { MyRoom } from "./rooms/MyRoom.js";
 
+/**
+ * Goes to the default WebSocket transport, which pings every 3 seconds and drops whoever misses this many in a row.
+ * Its own limit of 2 drops slow computers while they're still loading the scene.
+ */
+const transportOptions = { pingMaxRetries: 10 };
+
 const server = defineServer({
+  ...transportOptions,
 
   /**
    * Define your room handlers:
