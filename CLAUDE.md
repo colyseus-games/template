@@ -54,4 +54,8 @@ your own taste: new things should look like they belong with what's there.
   letters and no HUD. Build it in `scripts/cover/index.html` from the game's own models, set
   `document.documentElement.dataset.ready = "true"` once it's drawn, and run `node scripts/cover/shoot.mjs`. Look at
   it: nothing covered, cut off or floating, and still readable at 315×250. Only remake it when asked to.
+- **The itch.io page's text** is `ITCH.md`: `## ` headings for Title, Short description (one sentence), Description,
+  Genre and Tags (up to 10). In the description: what you do and how you win, 3 to 5 bullets on what makes it fun, the
+  controls, then that the Colyseus community built it in a week, with a link to this repo. Write for players and only
+  about what's in the game now. Only change it when asked to.
 - Kenney's CC0 packs, measured and with working code, are in https://github.com/colyseus/one-prompt-assets.
