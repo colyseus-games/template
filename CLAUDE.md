@@ -49,4 +49,9 @@ your own taste: new things should look like they belong with what's there.
 - Look at what you made: render or screenshot it, and compare it with the art direction.
 - Commit exported files (`.glb`, `.webp`, `.png`) to `public/assets/`. Keep the whole folder under 20 MB
   so the game loads quickly.
+- **The cover** is `cover.png`: 630×500 rendered at 2x, for itch.io and Discord. Stage it, don't screenshot the game:
+  two or three of its characters or objects, large, in a scene that says what the game is, with its name in big
+  letters and no HUD. Build it in `scripts/cover/index.html` from the game's own models, set
+  `document.documentElement.dataset.ready = "true"` once it's drawn, and run `node scripts/cover/shoot.mjs`. Look at
+  it: nothing covered, cut off or floating, and still readable at 315×250. Only remake it when asked to.
 - Kenney's CC0 packs, measured and with working code, are in https://github.com/colyseus/one-prompt-assets.
