@@ -56,8 +56,8 @@ jobs:
           name: server
           path: server.tgz
 
-  # The next two jobs hold keys, so they only send finished files. Both targets are the repo's own
-  # name: a file in the repo could be edited to overwrite another game.
+  # The next two jobs hold keys, so they only send finished files. Where to is decided here, the one
+  # place the agent can't push to: any other file could be edited to overwrite another game.
   server:
     needs: build
     if: startsWith(github.event.repository.name, 'one-game-a-week-')
@@ -100,5 +100,6 @@ jobs:
       - name: Upload to itch.io
         env:
           BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
-          GAME: ${{ github.event.repository.name }}
-        run: '"$RUNNER_TEMP/butler/butler" push client "colyseus/$GAME:html5" --userversion "${GITHUB_SHA::7}"'
+          # Valeryia's bot replaces this when staff pick another page
+          ITCH_PAGE: ${{ github.event.repository.name }}
+        run: '"$RUNNER_TEMP/butler/butler" push client "colyseus/$ITCH_PAGE:html5" --userversion "${GITHUB_SHA::7}"'

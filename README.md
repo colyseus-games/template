@@ -18,6 +18,6 @@ pnpm smoke      # two real browsers against the production build, needs Chrome
 `src/rooms/` is the server, `src/client/` the browser, and `src/shared/` runs on both.
 
 Every push to `main` that passes the checks deploys the server to
-`demos.colyseus.cloud/<this repo's name>` and the client to `colyseus.itch.io/<this repo's name>`.
+`demos.colyseus.cloud/<this repo's name>` and the client to the game's page on `colyseus.itch.io`.
 
 Art credits are in `CREDITS.md`.
